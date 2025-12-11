@@ -1,10 +1,10 @@
-# 🗣️ UweTalk: Indigenous Language Translation Platform
+# 🗣️ Ip25: Indigenous Language Translation Platform
 
-**UweTalk** is a modern web application designed to bridge language barriers by providing seamless translation services for Nigeria's indigenous languages. Built with a React frontend and FastAPI backend, it offers real-time translation with voice support for Hausa, Yoruba, Igbo, and other Nigerian languages.
+**Ip25** is a modern web application designed to bridge language barriers by providing seamless translation services for Nigeria's indigenous languages. Built with a React frontend and FastAPI backend, it offers real-time translation with voice support for Hausa, Yoruba, Igbo, and other Nigerian languages.
 
-## 🌟 What is UweTalk?
+## 🌟 What is Ip25?
 
-UweTalk is a comprehensive translation platform that enables:
+Ip25 is a comprehensive translation platform that enables:
 - **Real-time text translation** between English and Nigerian indigenous languages
 - **Voice-to-text conversion** using OpenAI Whisper for speech input
 - **Text-to-speech output** for audio feedback
@@ -55,8 +55,8 @@ UweTalk is a comprehensive translation platform that enables:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Ip-Tec/uwe-talk.git
-cd uwe-talk
+git clone https://github.com/Ip-Tec/ip25.git
+cd ip25
 ```
 
 ### 2. Quick Start with Docker
@@ -153,7 +153,7 @@ npm run dev
 ## 🗂️ Project Structure
 
 ```
-uwe-talk/
+ip25/
 ├── 📁 backend/                    # FastAPI backend
 │   ├── 📁 routers/               # API route handlers
 │   │   └── translate.py         # Translation endpoints
@@ -275,8 +275,8 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 ## 🆘 Support
 
 - 📧 **Email**: [Otakhor Peter](otakhorpeter@gmail.com)
-- 🐛 **Issues**: [GitHub Issues](https://github.com/Ip-Tec/uwe-talk/issues)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/Ip-Tec/uwe-talk/discussions)
+- 🐛 **Issues**: [GitHub Issues](https://github.com/Ip-Tec/ip25/issues)
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/Ip-Tec/ip25/discussions)
 
 ---
 

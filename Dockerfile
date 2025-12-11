@@ -1,43 +1,63 @@
-# Use Python 3.10 slim image for better performance
+# ===========================
+# Base Image
+# ===========================
 FROM python:3.10-slim
 
-# Set environment variables
-ENV PYTHONUNBUFFERED=1
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    DEBIAN_FRONTEND=noninteractive \
+    PIP_NO_CACHE_DIR=1 \
+    FORCE_CPU=1 \
+    CUDA_VISIBLE_DEVICES=""
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    ffmpeg \
-    git \
-    curl \
-    build-essential \
-    libsndfile1 \
-    libsndfile1-dev \
+# ===========================
+# System Dependencies
+# ===========================
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl git build-essential ffmpeg libsndfile1 libsndfile1-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Set working directory
 WORKDIR /app
 
-# Copy requirements first for better caching
+# ===========================
+# Install PyTorch (CPU only)
+# Cached separately so it never re-downloads unless you change this line.
+# ===========================
+RUN pip install --upgrade pip && \
+    pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+
+# ===========================
+# Python Dependencies
+# ===========================
 COPY backend/requirements.txt .
 
-# Install Python dependencies
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+# Prevent CUDA-related packages from installing
+ENV TORCH_CUDA_ARCH_LIST=""
 
-# Copy backend application
+RUN pip install -r requirements.txt
+
+# ===========================
+# Copy Project
+# ===========================
 COPY backend/ .
 
-# Create necessary directories
+# ===========================
+# Extra Directories
+# ===========================
 RUN mkdir -p models_cache feedback_data
 
-# Expose port
+# ===========================
+# Network config
+# ===========================
 EXPOSE 8000
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
+# ===========================
+# Health Check
+# ===========================
+HEALTHCHECK --interval=30s --timeout=30s --start-period=7s \
     CMD curl -f http://localhost:8000/ || exit 1
 
-# Run the application
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+# ===========================
+# Start server
+# ===========================
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

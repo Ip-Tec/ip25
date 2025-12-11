@@ -18,7 +18,7 @@ default_origins = [
 ]
 ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", ",".join(default_origins)).split(",")
 
-app = FastAPI(title="UweTalk AI Backend")
+app = FastAPI(title="ip25 AI Backend")
 
 app.add_middleware(
     CORSMiddleware,

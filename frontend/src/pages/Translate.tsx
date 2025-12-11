@@ -262,7 +262,7 @@ const Translate = () => {
       <div className="container max-w-6xl mx-auto px-4 py-12">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-gradient">UweTalk Translation</span>
+            <span className="text-gradient">Ip25 Translation</span>
           </h1>
           <p className="text-muted-foreground text-lg">
             Translate between English and Nigerian indigenous languages with voice support

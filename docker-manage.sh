@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# UweTalk Docker Management Script
+# ip25 Docker Management Script
 
 set -e
 
@@ -34,7 +34,7 @@ check_docker() {
 
 # Build and start services
 start() {
-    print_status "Starting UweTalk services..."
+    print_status "Starting ip25 services..."
     check_docker
     
     # Create .env file if it doesn't exist
@@ -54,14 +54,14 @@ start() {
 
 # Stop services
 stop() {
-    print_status "Stopping UweTalk services..."
+    print_status "Stopping ip25 services..."
     docker-compose down
     print_status "Services stopped ✓"
 }
 
 # Restart services
 restart() {
-    print_status "Restarting UweTalk services..."
+    print_status "Restarting ip25 services..."
     stop
     start
 }
@@ -90,13 +90,13 @@ clean() {
 
 # Show status
 status() {
-    print_status "UweTalk Services Status:"
+    print_status "ip25 Services Status:"
     docker-compose ps
 }
 
 # Show help
 help() {
-    echo "UweTalk Docker Management Script"
+    echo "ip25 Docker Management Script"
     echo ""
     echo "Usage: $0 [COMMAND]"
     echo ""

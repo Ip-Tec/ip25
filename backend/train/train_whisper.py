@@ -163,7 +163,7 @@ class ModelTrainer:
         return results
 
 def main():
-    parser = argparse.ArgumentParser(description="Train UweTalk models")
+    parser = argparse.ArgumentParser(description="Train ip25 models")
     parser.add_argument("--dataset", required=True, help="Path to dataset file (csv/json/txt)")
     parser.add_argument("--model", default="small", help="Whisper model size")
     parser.add_argument("--source-lang", default="en", help="Source language code")
