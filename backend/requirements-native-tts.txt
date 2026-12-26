@@ -1,0 +1,19 @@
+# Native Nigerian voices (all free, open models; no paid API).
+# Install with:  bash scripts/setup_native_tts.sh
+torch
+transformers>=4.45
+huggingface_hub
+soundfile
+numpy
+scipy
+uroman
+inflect
+# outetts is installed by the setup script with --no-deps: we only use its
+# WavTokenizer decoder, and its full dependency list pulls in many heavy extras.
+loguru
+einops
+pyyaml
+mecab-python3
+unidic-lite
+openai-whisper
+coqui-tts        # OpenBible VITS voices (Yoruba, Hausa, Igbo)

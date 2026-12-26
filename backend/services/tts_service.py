@@ -13,10 +13,23 @@ class TTSService:
         self.gtts_available = False
         self.coqui_available = False
         self.coqui_model = None
-        
-        # Initialize available TTS engines
+        self.native = None
+
+        # Native Nigerian voices first (YarnGPT2 / MMS). Models load lazily.
+        self._initialize_native()
         self._initialize_gtts()
-        self._initialize_coqui()
+        # Coqui XTTS speaks no Nigerian language and needs ~2 GB; opt in only.
+        if os.getenv("ENABLE_COQUI_XTTS", "0") == "1":
+            self._initialize_coqui()
+
+    def _initialize_native(self):
+        """Initialize the native Nigerian voice router."""
+        try:
+            from services.native_tts import NativeTTS
+            self.native = NativeTTS(device=os.getenv("TTS_DEVICE", "cpu"))
+            logger.info("Native Nigerian TTS ready (models load on first request)")
+        except Exception as e:
+            logger.warning(f"Native Nigerian TTS not available: {e}")
     
     def _initialize_gtts(self):
         """Initialize Google TTS."""
@@ -53,6 +66,11 @@ class TTSService:
     def get_supported_languages(self) -> Dict[str, Any]:
         """Get supported languages for each TTS engine."""
         languages = {
+            "native": {
+                "available": self.native is not None,
+                "languages": {k: {"engine": r.engine, "voices": r.voices, "note": r.note}
+                              for k, r in self.native.routes().items()} if self.native else {},
+            },
             "gtts": {
                 "available": self.gtts_available,
                 "languages": ["en", "ha", "yo", "ig"] if self.gtts_available else []
@@ -77,9 +95,23 @@ class TTSService:
         Returns:
             Path to generated audio file
         """
+        if engine in ("auto", "native", "openbible", "yarngpt", "mms") and self.native is not None:
+            try:
+                from services.native_tts import canonical_lang
+                lang = canonical_lang(language)
+                route = self.native.routes().get(lang)
+                if route is not None and route.engine == "none":
+                    raise RuntimeError(f"No voice for {lang} yet: {route.note}")
+                if engine != "auto" or (route and route.engine != "none" and
+                                        (lang != "english" or language.lower() == "en-ng")):
+                    return self.native.synthesize(text, lang, voice=voice,
+                                                  engine="auto" if engine == "native" else engine)
+            except ValueError:
+                if engine != "auto":
+                    raise
         if engine == "auto":
-            # Choose best available engine for the language
-            if language in ["ha", "yo", "ig"] and self.gtts_available:
+            # Fallback when no native voice exists for the language
+            if self.gtts_available:
                 engine = "gtts"
             elif self.coqui_available:
                 engine = "coqui"
