@@ -38,7 +38,8 @@ class TTSRequest(BaseModel):
     api_key: Optional[str] = None
     text: str
     lang: str = os.getenv("DEFAULT_TTS_LANG", "en")
-    engine: str = "auto"  # gtts, coqui, auto
+    engine: str = "auto"  # auto, native, openbible, yarngpt, mms, gtts, coqui
+    # lang: yo, ig, ha, en-ng (Nigerian English), pcm, bin ...
     voice: Optional[str] = None
 
 class FeedbackRequest(BaseModel):
@@ -111,8 +112,12 @@ def tts_endpoint(req: TTSRequest):
             voice=req.voice
         )
         
-        return FileResponse(audio_path, media_type="audio/wav", filename="tts.wav")
+        is_mp3 = audio_path.endswith(".mp3")
+        return FileResponse(audio_path, media_type="audio/mpeg" if is_mp3 else "audio/wav",
+                            filename="tts.mp3" if is_mp3 else "tts.wav")
         
+    except (ValueError, RuntimeError) as e:
+        raise HTTPException(400, f"TTS generation failed: {str(e)}")
     except Exception as e:
         raise HTTPException(500, f"TTS generation failed: {str(e)}")
 
